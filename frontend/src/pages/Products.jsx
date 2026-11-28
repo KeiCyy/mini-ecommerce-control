@@ -1,8 +1,23 @@
+import ProductCard from '../components/ProductCard'
+import products from '../data/products'
+
 function Products() {
     return(
         <section>
             <h1>Productos</h1>
-            <p>Aqui mostraremos el catalogo de productos</p>
+
+            <div className ="products-grid">
+                {products.map((product) =>(
+                    <ProductCard
+                        key={product.id}
+                        name={product.name}
+                        price={product.price}
+                        category={product.category}
+                        image={product.image}
+                    />
+                    
+                ))}
+            </div>
         </section>
     )
 }
