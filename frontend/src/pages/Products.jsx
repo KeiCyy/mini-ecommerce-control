@@ -1,7 +1,7 @@
 import ProductCard from '../components/ProductCard'
 import products from '../data/products'
 
-function Products() {
+function Products({ addToCart }) {
     return (
         <section>
             <h1>Productos</h1>
@@ -15,6 +15,7 @@ function Products() {
                         price={product.price}
                         category={product.category}
                         image={product.image}
+                        addToCart={addToCart}
                     />
 
                 ))}

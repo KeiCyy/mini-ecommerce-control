@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 
-function ProductCard({ id, name, price, category, image }) {
+function ProductCard({ id, name, price, category, image, addToCart }) {
     return (
         <arcticle className="product-card">
             <img src={image} alt={name} />
@@ -13,6 +13,16 @@ function ProductCard({ id, name, price, category, image }) {
                 <p>${price}</p>
 
                 <Link to={`/products/${id}`}>Ver Producto</Link>
+
+                <button
+                    onClick={() => addToCart({
+                        id,
+                        name,
+                        price,
+                        category,
+                        image,
+                    })}
+                >Add to Cart</button>
             </div>
         </arcticle>
     )
