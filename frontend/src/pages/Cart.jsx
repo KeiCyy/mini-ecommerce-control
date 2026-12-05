@@ -4,18 +4,28 @@ function Cart({ cart }) {
             <h1>Carrito</h1>
 
             {cart.length === 0 ? (
-                <p>Tu carrito esta vacio</p>
+                <p>Tu carrito está vacío.</p>
             ) : (
                 <div>
-                    {cart.map((product, index) => (
-                        <div key={`${product.id}-${index}`}>
+                    {cart.map((product) => (
+                        <div key={product.id}>
                             <h2>{product.name}</h2>
-                            <p>${product.price}</p>
+
+                            <p>
+                                Precio: ${product.price}
+                            </p>
+
+                            <p>
+                                Cantidad: {product.quantity}
+                            </p>
+
+                            <p>
+                                Subtotal: ${product.price * product.quantity}
+                            </p>
                         </div>
                     ))}
                 </div>
             )}
-
         </section>
     )
 }
