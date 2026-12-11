@@ -1,4 +1,16 @@
-function Cart({ cart }) {
+function Cart({
+    cart,
+    increaseQuantity,
+    decreaseQuantity,
+    removeFromCart,
+}) {
+
+    const total = cart.reduce(
+        (accumulator, product) =>
+            accumulator + product.price * product.quantity,
+        0
+    )
+
     return (
         <section>
             <h1>Carrito</h1>
@@ -11,17 +23,42 @@ function Cart({ cart }) {
                         <div key={product.id}>
                             <h2>{product.name}</h2>
 
-                            <p>
-                                Precio: ${product.price}
-                            </p>
+                            <p>Precio: ${product.price}</p>
+
+                            <div>
+                                <button
+                                    onClick={() =>
+                                        decreaseQuantity(product.id)
+                                    }
+                                >
+                                    -
+                                </button>
+
+                                <span>
+                                    {product.quantity}
+                                </span>
+
+                                <button
+                                    onClick={() =>
+                                        increaseQuantity(product.id)
+                                    }
+                                >
+                                    +
+                                </button>
+                            </div>
 
                             <p>
-                                Cantidad: {product.quantity}
+                                Subtotal: $
+                                {product.price * product.quantity}
                             </p>
 
-                            <p>
-                                Subtotal: ${product.price * product.quantity}
-                            </p>
+                            <button
+                                onClick={() =>
+                                    removeFromCart(product.id)
+                                }
+                            >
+                                Eliminar
+                            </button>
                         </div>
                     ))}
                 </div>

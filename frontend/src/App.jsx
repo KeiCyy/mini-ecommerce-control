@@ -37,12 +37,59 @@ function App() {
     })
   }
 
+  //incrementar cart
+  const increaseQuantity = (productId) => {
+    setCart((currentCart) =>
+      currentCart.map((item) =>
+        item.id === productId
+          ? {
+            ...item,
+            quantity: item.quantity += 1
+          }
+          : item
+      )
+    )
+  }
+
+  //decrementar cart
+  const decreaseQuantity = (producId) => {
+    setCart((currentCart) =>
+      currentCart.map((item) =>
+        item.id === producId && item.quantity > 1
+          ? {
+            ...item,
+            quantity: item.quantity += 1,
+          }
+          : item
+      )
+    )
+  }
+
+  //eliminar del cart
+  const removeFromCart = (producId) => {
+    setCart((currentCart) =>
+      currentCart.filter((item) => item.id !== producId)
+    )
+  }
+
+
   return (
     <MainLayout>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products addToCart={addToCart} />} />
-        <Route path="/cart" element={<Cart cart={cart} />} />
+        <Route
+          path="/cart"
+          element={
+            <Cart
+              cart={cart}
+              increaseQuantity={increaseQuantity}
+              decreaseQuantity={decreaseQuantity}
+              removeFromCart={removeFromCart}
+            />
+          }
+
+        />
         <Route path="/products/:id" element={<ProductDetail />} />
       </Routes>
     </MainLayout>
