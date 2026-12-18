@@ -1,10 +1,10 @@
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
-function MainLayout({ children }) {
+function MainLayout({ children, cartCount }) {
   return (
     <>
-      <Navbar />
+      <Navbar cartCount={cartCount} />
 
       <main>
         {children}

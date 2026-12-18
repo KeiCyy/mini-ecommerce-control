@@ -61,6 +61,8 @@ function Cart({
                             </button>
                         </div>
                     ))}
+
+                    <h2>Total: ${total}</h2>
                 </div>
             )}
         </section>

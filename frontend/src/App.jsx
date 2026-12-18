@@ -72,9 +72,15 @@ function App() {
     )
   }
 
+  //total Cart
+  const cartCount = cart.reduce(
+    (total, product) => total + product.quantity,
+    0
+  )
+
 
   return (
-    <MainLayout>
+    <MainLayout cartCount={cartCount}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products addToCart={addToCart} />} />

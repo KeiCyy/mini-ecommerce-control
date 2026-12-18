@@ -1,6 +1,6 @@
-import {Link} from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
-function Navbar() {
+function Navbar({ cartCount }) {
   return (
     <nav>
       <h2>Mini E-Commerce</h2>
@@ -15,7 +15,7 @@ function Navbar() {
         </li>
 
         <li>
-          <Link to="/cart">Carrito</Link>
+          <Link to="/cart">Carrito ({cartCount})</Link>
         </li>
       </ul>
     </nav>
